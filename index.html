@@ -67,7 +67,15 @@ input[type=range]{accent-color:#ffd36b;width:110px;height:44px}
     {n:'Anna',      s:'sushi',      t:'Sushi',         c:'#1a8fa0'},
     {n:'Denise',    s:'burger',     t:'Hamburger e patatine', c:'#c85a1e'},
     {n:'Giusi',     s:'maglia',     t:'Maglia del Napoli', c:'#6ec3f2', y:3.78, a:0.5},
-    {n:'Teresa',    s:'cane',       t:'Cagnolino',     c:'#e2577f', y:3.78, a:0.5 + Math.PI}
+    {n:'Teresa',    s:'cane',       t:'Cagnolino',     c:'#e2577f', y:3.78, a:0.5 + Math.PI},
+    {n:'Sara',      s:'sole',       t:'Sole',          c:'#f29a16', y:1.2,  a:1.6},
+    {n:'Mary',      s:'pollo',      t:'Pollo fritto',  c:'#b8212b', y:1.25, a:4.9},
+    {n:'Ilenia',    s:'sushi',      t:'Sushi',         c:'#2a9d8f', y:1.6,  a:3.95},
+    {n:'Tonia',     s:'cuore',      t:'Cuore',         c:'#e04a6e', y:1.9,  a:0.85},
+    {n:'Gioia',     s:'luna',       t:'Luna',          c:'#3b4fb8', y:2.4,  a:3.1},
+    {n:'Serena',    s:'cuore',      t:'Cuore',         c:'#c2408f', y:2.7,  a:4.95},
+    {n:'Michela',   s:'stella',     t:'Stella',        c:'#5f8f2a', y:3.05, a:2.6},
+    {n:'Nancy',     s:'luna',       t:'Luna',          c:'#24457a', y:3.3,  a:0.0}
   ];
   const preside = {n:'La Preside', s:'sorriso', t:'Sorriso'};
 
@@ -172,7 +180,39 @@ input[type=range]{accent-color:#ffd36b;width:110px;height:44px}
     rr(c,x-s*0.2,y+s*0.33,s*0.4,s*0.07,s*0.03); c.fillStyle = '#d8262e'; c.fill();
     c.beginPath(); c.arc(x,y+s*0.42,s*0.04,0,7); c.fillStyle = '#ffcc2e'; c.fill();
   }
+  function sole(c,x,y,s){
+    c.fillStyle = '#ff9f1c';
+    for (let i = 0; i < 12; i++) { const a = i*Math.PI/6; c.beginPath();
+      c.moveTo(x+Math.cos(a-0.13)*s*0.3, y+Math.sin(a-0.13)*s*0.3); c.lineTo(x+Math.cos(a)*s*0.5, y+Math.sin(a)*s*0.5); c.lineTo(x+Math.cos(a+0.13)*s*0.3, y+Math.sin(a+0.13)*s*0.3); c.fill(); }
+    c.beginPath(); c.arc(x,y,s*0.3,0,7); c.fillStyle = '#ffd23d'; c.fill(); contorno(c,'#e08a00',s*0.03);
+    c.fillStyle = 'rgba(255,255,255,.45)'; c.beginPath(); c.arc(x-s*0.1,y-s*0.1,s*0.08,0,7); c.fill();
+  }
+  function cuore(c,x,y,s){
+    c.beginPath(); c.moveTo(x,y+s*0.4);
+    c.bezierCurveTo(x-s*0.55,y+s*0.02,x-s*0.45,y-s*0.45,x,y-s*0.2);
+    c.bezierCurveTo(x+s*0.45,y-s*0.45,x+s*0.55,y+s*0.02,x,y+s*0.4);
+    c.fillStyle = '#e8263c'; c.fill(); contorno(c,'#a3121f',s*0.03);
+    c.fillStyle = 'rgba(255,255,255,.45)'; c.beginPath(); c.ellipse(x-s*0.2,y-s*0.15,s*0.07,s*0.04,-0.6,0,7); c.fill();
+  }
+  function lunaIcona(c,x,y,s){
+    c.beginPath(); c.arc(x,y,s*0.38,0,7); c.fillStyle = '#ffd23d'; c.fill(); contorno(c,'#d9a000',s*0.03);
+    c.beginPath(); c.arc(x+s*0.18,y-s*0.12,s*0.33,0,7); c.fillStyle = '#fff6e6'; c.fill();
+    stella(c,x+s*0.3,y+s*0.18,s*0.09,'#ffd23d'); stella(c,x+s*0.12,y-s*0.3,s*0.06,'#ffd23d');
+  }
+  function pollo(c,x,y,s){
+    const coscia = (cx,cy,ang) => { c.save(); c.translate(cx,cy); c.rotate(ang);
+      c.fillStyle = '#fff3e0'; c.beginPath(); c.arc(-s*0.03,-s*0.3,s*0.05,0,7); c.arc(s*0.03,-s*0.3,s*0.05,0,7); c.fill(); c.fillRect(-s*0.025,-s*0.3,s*0.05,s*0.15);
+      c.beginPath(); c.ellipse(0,-s*0.06,s*0.13,s*0.17,0,0,7); c.fillStyle = '#c9761f'; c.fill(); contorno(c,'#8a4a10',s*0.02);
+      c.fillStyle = '#e0973c'; c.beginPath(); c.arc(-s*0.04,-s*0.1,s*0.03,0,7); c.arc(s*0.05,-s*0.02,s*0.025,0,7); c.fill(); c.restore(); };
+    coscia(x-s*0.15,y-s*0.08,-0.35); coscia(x+s*0.15,y-s*0.08,0.35); coscia(x,y-s*0.14,0);
+    c.save(); c.beginPath(); c.moveTo(x-s*0.32,y-s*0.04); c.lineTo(x+s*0.32,y-s*0.04); c.lineTo(x+s*0.24,y+s*0.45); c.lineTo(x-s*0.24,y+s*0.45); c.closePath();
+    c.fillStyle = '#fff'; c.fill(); c.clip();
+    c.fillStyle = '#d8262e'; for (let i = 0; i < 4; i++) c.fillRect(x-s*0.32+i*s*0.17,y-s*0.05,s*0.085,s*0.52);
+    c.restore();
+    c.beginPath(); c.moveTo(x-s*0.32,y-s*0.04); c.lineTo(x+s*0.32,y-s*0.04); c.lineTo(x+s*0.24,y+s*0.45); c.lineTo(x-s*0.24,y+s*0.45); c.closePath(); contorno(c,'#8a1a1a',s*0.025);
+  }
   const simboli = {
+    sole:(c,x,y,s) => sole(c,x,y,s), cuore:(c,x,y,s) => cuore(c,x,y,s*0.95), luna:(c,x,y,s) => lunaIcona(c,x,y,s), pollo:(c,x,y,s) => pollo(c,x,y-s*0.02,s),
     maglia:(c,x,y,s) => maglia(c,x,y+s*0.03,s*0.95), cane:(c,x,y,s) => cane(c,x,y-s*0.04,s*1.05),
     panino:(c,x,y,s) => panino(c,x,y,s), cioccolata:(c,x,y,s) => cioccolata(c,x,y,s*0.95),
     pizza:(c,x,y,s) => pizza(c,x,y+s*0.04,s), burger:(c,x,y,s) => menu(c,x,y,s),
